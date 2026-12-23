@@ -134,10 +134,11 @@ dialog::backdrop{background:#040407e8}
 .roster h3{margin-top:1.15rem;font-size:clamp(1.3rem,1.75vw,2.1rem)}
 .roster p{font-size:.95rem;color:#585866;margin-top:.32rem}
 .plus{display:block;width:2.8rem;aspect-ratio:1;border-radius:50%;border:1px solid #100a1c60;position:relative;flex-shrink:0;transition:background .3s,color .3s,transform .4s var(--ease)}
-.plus:before,.plus:after{content:"";width:36%;height:1.5px;position:absolute;background:currentColor;left:32%;top:calc(50% - .75px)}
-.plus:after{transform:rotate(90deg)}
+/* The darker edge keeps the logo orange legible against white and lilac. */
+.plus:before,.plus:after{content:"";position:absolute;inset:0;margin:auto;width:calc(36% + 2px);height:calc(36% + 2px);--stroke:4px;--bar:linear-gradient(currentColor,currentColor);background:var(--bar) center/100% var(--stroke) no-repeat,var(--bar) center/var(--stroke) 100% no-repeat;color:#973f19}
+.plus:after{width:36%;height:36%;--stroke:3px;color:var(--orange)}
 .roster .plus{position:absolute;bottom:1rem;right:1rem;background:var(--paper);border:none;width:2.55rem}
-.roster a:hover .plus,summary:hover .plus{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.roster a:is(:hover,:focus-visible) .plus,summary:is(:hover,:focus-visible) .plus{background:var(--accent);border-color:var(--accent)}
 .profile{background:var(--paper);width:47rem;color:var(--ink);padding:clamp(1.5rem,4.2vw,4rem)}
 .profile form{position:absolute;right:1.2rem;top:1.2rem}
 .profile .close{border-color:var(--hair);color:var(--ink)}
