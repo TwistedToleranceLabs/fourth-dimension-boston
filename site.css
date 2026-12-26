@@ -477,3 +477,4 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin-block:1rem 2
   .stage-foot{padding-bottom:1rem}
   .stage-image{bottom:1rem}
 }
+:where(a[data-mail]){text-decoration:underline}

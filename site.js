@@ -163,7 +163,7 @@ if (inquiry) {
       '',form.message,'',form.name,form.email].join('\n');
     $('pre',draft).textContent=body;
     $('.copy',draft).dataset.copy=body;
-    $('#send').href=inquiry.action+'?subject='+encodeURIComponent('Booking inquiry — '+form.event)+'&body='+encodeURIComponent(body);
+    $('#send').textContent='Opens at launch';                 // preview: nothing may send a message yet
     inquiry.hidden=true;
     draft.hidden=false;
     $('#send').focus();
